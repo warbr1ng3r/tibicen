@@ -401,6 +401,25 @@
         }
       ],
       "releaseNotes": "https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.3"
+    },
+    {
+      "version": "1.8.4",
+      "publishedAtUtc": "2026-11-28T18:58:26Z",
+      "sourceCommit": "0413848c7c189df881ca1c3c223b5f40b25e11df",
+      "distributionCommit": "0b72ed2ffe390ebbcae4feb3e4355fdbeb1e9060",
+      "scope": "Compatible project-memory guidance. Choose a path usable by the selected hosts, prefer root MEMORY.md for suitable new Codex setups, and preserve existing working memory. Fresh Codex CLI on macOS demonstrated a byte-preserving append. Offline CI, all six platform cells, exact public installation lifecycle and archive verification passed.",
+      "payloadManifest": {
+        "url": "https://github.com/warbr1ng3r/tibicen/releases/download/v1.8.4/distribution-SHA256SUMS",
+        "sha256": "825928499730ed6bab81403c131fca72fb23b3549520828e95b339e7465705d7"
+      },
+      "archives": [
+        {
+          "name": "tibicen-1.8.4.tar.gz",
+          "url": "https://github.com/warbr1ng3r/tibicen/releases/download/v1.8.4/tibicen-1.8.4.tar.gz",
+          "sha256": "2318e09e80feeec0052d8eb32408267b1ca6c0468276ca868e35f86a153a80c5"
+        }
+      ],
+      "releaseNotes": "https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.4"
     }
   ],
   "warnings": []

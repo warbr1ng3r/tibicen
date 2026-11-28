@@ -1,8 +1,12 @@
 # История изменений
 
-Версия 1.8.3 опубликована. В [сведениях о выпуске](docs/RELEASING.md) указаны неизменяемые source/distribution refs, проверки и оставшиеся ограничения охвата.
+Версия 1.8.4 опубликована. В [сведениях о выпуске](docs/RELEASING.md) указаны неизменяемые source/distribution refs, проверки и оставшиеся ограничения охвата.
 
 ## Unreleased
+
+## [1.8.4](https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.4) — 2026-11-28
+
+См. [отчёт выпуска](docs/evals/results/2026-11-28-release-1.8.4/README.md).
 
 ### Инструкции
 

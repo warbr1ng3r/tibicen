@@ -1,9 +1,13 @@
 # Changelog
 
-Version 1.8.3 is public. See [release details](docs/RELEASING.md) for
+Version 1.8.4 is public. See [release details](docs/RELEASING.md) for
 immutable source/distribution references, checks and remaining scope limits.
 
 ## Unreleased
+
+## [1.8.4](https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.4) — 2026-11-28
+
+See the [release report](docs/evals/results/2026-11-28-release-1.8.4/README.md).
 
 ### Guidance
 

@@ -1,5 +1,9 @@
 # Сопровождение правил и адаптеров Tibicen
 
+## 1.8.4 опубликована — 2026-11-28
+
+[1.8.4](https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.4) опубликована в 2026-11-28T18:58:26Z. Исходники `0413848c7c189df881ca1c3c223b5f40b25e11df`, дистрибутив `0b72ed2ffe390ebbcae4feb3e4355fdbeb1e9060`, аннотированный тег `cfda1332e002cae9b1be946dcd83ca0d2a8b588d`. Проверки, доставка и обновление скиллов описаны в [отчёте выпуска](evals/results/2026-11-28-release-1.8.4/README.md).
+
 ## 1.8.3 опубликована — 2026-11-28
 
 [1.8.3](https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.3) опубликована в 2026-11-28T03:34:22Z. Source bd8cdd3b80b6f43de3a934c913f099a8a758ca9d, distribution 1ab71cc59579bedee46cff0a83acddc328915260, annotated tag 1cb7b85e67e2b971fb5fd421dbadc95a7805c0f7. Опубликованная 1.8.2 сохранена. Точные проверки, доставку и ограничения сохраняет [отчёт выпуска](evals/results/2026-11-28-release-1.8.3/README.md). Приёмка метаданных сайта отмечается там отдельно.

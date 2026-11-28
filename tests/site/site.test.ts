@@ -133,12 +133,12 @@ for (const { filename, route, locale, other } of pages) {
   test(`${locale}: static page language, first use and project exits are complete`, async () => {
     const html = await readFile(new URL(filename, site), 'utf8');
     assert.match(html, new RegExp(`<html\\b[^>]*lang="${locale}"`));
-    assert.match(html, /Tibicen 1\.8\.3/);
+    assert.match(html, /Tibicen 1\.8\.4/);
     assert.ok(
       html.includes(
-        'https://github.com/warbr1ng3r/tibicen/tree/1ab71cc59579bedee46cff0a83acddc328915260',
+        'https://github.com/warbr1ng3r/tibicen/tree/0b72ed2ffe390ebbcae4feb3e4355fdbeb1e9060',
       ),
-      'The default installation must pin the 1.8.3 distribution commit.',
+      'The default installation must pin the 1.8.4 distribution commit.',
     );
     assert.match(
       html,
@@ -150,7 +150,7 @@ for (const { filename, route, locale, other } of pages) {
     assert.match(html, /INSTALLATION\.md#manual-archive-installation/);
     assert.ok(
       html.includes(
-        'href="https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.3"',
+        'href="https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.4"',
       ),
       'Release notes must describe the installed version.',
     );

@@ -1,5 +1,9 @@
 # Maintaining Tibicen rules and adapters
 
+## 1.8.4 published — 2026-11-28
+
+[1.8.4](https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.4) was published at 2026-11-28T18:58:26Z. Source `0413848c7c189df881ca1c3c223b5f40b25e11df`, distribution `0b72ed2ffe390ebbcae4feb3e4355fdbeb1e9060`, annotated tag `cfda1332e002cae9b1be946dcd83ca0d2a8b588d`. The [release report](evals/results/2026-11-28-release-1.8.4/README.md) records checks, delivery and the Codex update.
+
 ## 1.8.3 published — 2026-11-28
 
 [1.8.3](https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.3) was published at 2026-11-28T03:34:22Z. Source bd8cdd3b80b6f43de3a934c913f099a8a758ca9d, distribution 1ab71cc59579bedee46cff0a83acddc328915260, annotated tag 1cb7b85e67e2b971fb5fd421dbadc95a7805c0f7. Published 1.8.2 is preserved. Exact checks, delivery and limits are retained in the [release report](evals/results/2026-11-28-release-1.8.3/README.md). Website metadata acceptance is tracked separately there.

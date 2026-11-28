@@ -459,6 +459,20 @@ test('maintenance index freezes published release facts, not the current working
           ],
         ],
       },
+      {
+        version: '1.8.4',
+        publishedAtUtc: '2026-11-28T18:58:26Z',
+        sourceCommit: '0413848c7c189df881ca1c3c223b5f40b25e11df',
+        distributionCommit: '0b72ed2ffe390ebbcae4feb3e4355fdbeb1e9060',
+        manifest:
+          '825928499730ed6bab81403c131fca72fb23b3549520828e95b339e7465705d7',
+        archives: [
+          [
+            'tibicen-1.8.4.tar.gz',
+            '2318e09e80feeec0052d8eb32408267b1ca6c0468276ca868e35f86a153a80c5',
+          ],
+        ],
+      },
     ],
   );
   assert.match(index.versions[0].scope, /Limited alpha/);
