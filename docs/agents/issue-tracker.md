@@ -19,6 +19,7 @@ original grades remain in their reports and the dated history below.
 | Memory-guidance observation | none | Closed with qualifications; [evidence](../evals/results/2026-11-28-memory-guidance-assessment/README.md) |
 | Windows helper-policy test | none | Closed; corrected test passed both Windows Node versions in 1.8.3 |
 | Release 1.8.3 and website | none | Closed; [release report](../evals/results/2026-11-28-release-1.8.3/README.md) |
+| Writable Codex memory | none | Verified locally and in a fresh Codex session; [change and verification tasks](../../openspec/changes/choose-writable-project-memory/tasks.md) |
 
 ## Memory-guidance observation — assessed and closed
 
