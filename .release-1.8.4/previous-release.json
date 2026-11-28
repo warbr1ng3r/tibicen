@@ -1,0 +1,29 @@
+{
+  "id": 461274281,
+  "published_at": "2026-11-28T03:34:22Z",
+  "tag_name": "v1.8.3",
+  "name": "Tibicen 1.8.3 \u2014 project memory without unnecessary blockers",
+  "body": "# Tibicen 1.8.3\n\nThis compatible patch clarifies project-memory drafting: preserve the owner's stated\ninput/output domain, separate unspecified details from accepted rules, and avoid\nadding an unsupported standing requirement to ask for clarification. Genuine\nambiguity and explicit instructions to ask are still respected.\n\nCLI runtime, persisted schemas, dependencies and approval boundaries are unchanged.\nExisting projects need no migration. Updating installed skills does not silently\nupdate project infrastructure; use adopt for a separately approved project update.\n\nThe source adds restricted-helper-policy coverage for Windows and retains qualified\nmechanical and agent follow-up assessments. One assisted memory observation supports\nthe guidance correction; it does not establish native autoload, general model\ncompliance, unique memory causality or measured human benefit. Earlier failed,\nassisted and unexecuted scenario grades are unchanged.\n\n## Install or update\n\nRequires Node 22.20 or newer and Git. Back up locally edited skill folders first:\n\n```sh\nnpx skills@1.7.4 add https://github.com/warbr1ng3r/tibicen/tree/1ab71cc59579bedee46cff0a83acddc328915260 -g --agent universal --skill tibicen-init tibicen-adopt --copy\n```\n\n## Verification\n\nSource: `bd8cdd3b80b6f43de3a934c913f099a8a758ca9d`.\nDistribution: `1ab71cc59579bedee46cff0a83acddc328915260`.\n\nLocal source gate: 1,224 passed, zero failures, two expected local skips.\n[Public offline CI](https://github.com/warbr1ng3r/tibicen/actions/runs/46102648184)\nand [all six platform cells](https://github.com/warbr1ng3r/tibicen/actions/runs/46102649717)\npassed, including actual Windows commands and restricted-helper refusal on both\nNode versions. Both standalone self-tests and 14 isolated CLI invocations passed.\n\nLocal and public full-SHA installation, update, repeat, backup restoration and\nremoval were checked with pinned Node 24.15.0 and skills 1.7.4. These are\ncontroller-directed macOS checks. Recovery uses constructed incomplete folders;\nit does not prove an actual interruption at every installer-copy step.\n\nArchive SHA-256: `846d07eee23d621c640b9d771f183e48a86990567e63e0e6b0dddc96cc46514b`.\nPayload manifest SHA-256: `44c8d9b9f7f117640d2ba0db3abae17dd42bf3e78022245a469d10f12d93c729`.\n\nThe [release report](https://github.com/warbr1ng3r/tibicen/blob/main/docs/evals/results/2026-11-28-release-1.8.3/README.md)\nrecords returned assets and website metadata separately as those steps complete.\nNo new live model sweep or paid API evaluation is included.\n",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "id": 803068846,
+      "name": "distribution-SHA256SUMS",
+      "size": 12202,
+      "digest": "sha256:44c8d9b9f7f117640d2ba0db3abae17dd42bf3e78022245a469d10f12d93c729"
+    },
+    {
+      "id": 803068884,
+      "name": "SHA256SUMS",
+      "size": 177,
+      "digest": "sha256:b12dd228d0a65d8b165e5bdfe1517151b791841c31cdf2f7d7bf133b320cdf27"
+    },
+    {
+      "id": 803068815,
+      "name": "tibicen-1.8.3.tar.gz",
+      "size": 317156,
+      "digest": "sha256:846d07eee23d621c640b9d771f183e48a86990567e63e0e6b0dddc96cc46514b"
+    }
+  ]
+}

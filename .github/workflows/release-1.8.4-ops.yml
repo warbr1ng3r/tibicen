@@ -94,3 +94,23 @@ jobs:
             exit 1
           fi
           printf '%s\n' "$outcome"
+
+  publish:
+    if: >-
+      github.repository == 'warbr1ng3r/tibicen' &&
+      github.actor == 'warbr1ng3r' &&
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'release-1.8.4-ops: publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Publish the reviewed release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .release-1.8.4/publish.py
