@@ -5,6 +5,7 @@ The older 1.0.0 distribution does not include this workflow. Two controlled fres
 Codex sessions read, used and updated configured memory; setup assistance and
 limits are recorded in the [candidate checks and release follow-up](evals/results/2026-11-04-project-memory/README.md).
 Examples below are illustrative, not transcripts of those runs.
+Tibicen 1.8.4 introduces the Codex path preference described below.
 
 Project memory helps later agents find the decisions that matter to you. Tibicen
 sets up one project file and short rules for reading and maintaining it. Your
@@ -16,20 +17,20 @@ working agents maintain the notes afterward; Tibicen leaves no running service.
 
 You have a small application with no agent instructions or memory file. Ask:
 
-> Use tibicen-init. Set this project up for agents. Remember why we make decisions,
+> Use tibicen-init. Set this project up for Codex. Remember why we make decisions,
 > and ask before adding dependencies.
 
-The agent examines the project and the request. It proposes `.agents/memory.md`
-plus a short connection from the applicable agent instructions. The proposal
-shows the exact files and initial text. A question is needed only if an important
-choice remains unclear; it stays within the ordinary interview limits.
+The agent examines the project and the request. If the path is suitable, it
+proposes root `MEMORY.md` and a short pointer in the applicable agent instructions.
+The proposal shows the exact files and initial text. A question is needed only
+if an important choice remains unclear, within the ordinary interview limits.
 
 You review and approve the concrete plan. Only then does Tibicen apply it and
 report the checks. A possible result is:
 
 ```text
 AGENTS.md             # applicable agent rules and a pointer to memory
-.agents/memory.md     # accepted project decisions and useful reasons
+MEMORY.md             # accepted project decisions and useful reasons
 .tibicen/manifest.yml # Tibicen's setup record, not the working memory
 ```
 
@@ -175,10 +176,22 @@ claimed by these examples, and the historical 1.1 sessions retain their limits.
 
 The initial scope supports these exact project-relative paths:
 
-- `.agents/memory.md` — default when no suitable existing store is found.
+- `.agents/memory.md`.
 - `MEMORY.md`.
 - `docs/memory.md`.
 - `docs/decisions.md`.
+
+For new memory, choose one file that the selected agents can read and the
+agents maintaining it can update. For Codex, Tibicen prefers root `MEMORY.md`
+when it suits the selected hosts. For other hosts, `.agents/memory.md` is the
+default when the project and available host evidence support it.
+
+Adopt keeps working memory at its current path. If the working host is known to
+block writes, adopt explains the restriction and can recommend a separate move
+to a suitable free location. Review the destination, instruction links and setup
+history before moving. The recommendation leaves current notes, registration
+and host permissions intact. Moving a registered file requires a separate
+migration. Ordinary adopt apply rejects changing the registered path.
 
 Only one selected path is bound to the reviewed plan. The list is not permission
 to rewrite every listed file. Custom stores remain untouched with an explicit

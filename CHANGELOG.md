@@ -5,6 +5,10 @@ immutable source/distribution references, checks and remaining scope limits.
 
 ## Unreleased
 
+### Guidance
+
+- Prefer root `MEMORY.md` for new Codex memory. Keep working memory in place and recommend a separately reviewed move when routine writes are blocked.
+
 ## [1.8.3](https://github.com/warbr1ng3r/tibicen/releases/tag/v1.8.3) — 2026-11-28
 
 See the [release report](docs/evals/results/2026-11-28-release-1.8.3/README.md).
