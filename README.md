@@ -8,7 +8,7 @@
 
 Tibicen helps your coding agent set up or repair a project's instructions and tools. It examines the project, shows one suitable plan, applies the changes you approve and reports what it checked. It runs inside your usual agent; there is no separate Tibicen account or background service.
 
-[Website and preset builder](https://tibicen.pages.dev/).
+[Website and preset builder](https://tibicen.pages.dev/) · [Tibicen on Agensi](https://www.agensi.io/skills/tibicen-coding-agent-setup-and-repair)
 
 ## Get started
 

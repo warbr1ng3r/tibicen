@@ -58,6 +58,7 @@ for (const locale of ['en', 'ru'] as const) {
       [
         home,
         'https://github.com/warbr1ng3r/tibicen',
+        'https://www.agensi.io/skills/tibicen-coding-agent-setup-and-repair',
         'https://github.com/warbr1ng3r/tibicen/blob/main/README.md',
         'https://github.com/warbr1ng3r/tibicen/blob/main/LICENSE',
       ],
