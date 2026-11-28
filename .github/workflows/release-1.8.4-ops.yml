@@ -58,3 +58,39 @@ jobs:
           **Door:** Two-way. **Blast radius:** Memory setup guidance.
           MD
           gh pr create --base main --head "$RELEASE_BRANCH" --title 'Fix writable project memory setup and prepare 1.8.4' --body-file /tmp/tibicen-1.8.4-pull.md
+
+  pull-request:
+    if: >-
+      github.repository == 'warbr1ng3r/tibicen' &&
+      github.actor == 'warbr1ng3r' &&
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'release-1.8.4-ops: open pull request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Open the authorized pull request through the REST API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: warbr1ng3r/tibicen
+          RELEASE_HEAD: 0413848c7c189df881ca1c3c223b5f40b25e11df
+          RELEASE_BRANCH: codex/memory-policy-1.8.4
+        run: |
+          set -euo pipefail
+          actual=$(gh api "repos/$GH_REPO/commits/$RELEASE_BRANCH" --jq .sha)
+          test "$actual" = "$RELEASE_HEAD"
+          existing=$(gh api --method GET "repos/$GH_REPO/pulls" -f head="warbr1ng3r:$RELEASE_BRANCH" -f base=main --jq '.[0].html_url // ""')
+          if [ -n "$existing" ]; then
+            printf '%s\n' "$existing"
+            exit 0
+          fi
+          if ! outcome=$(gh api --method POST "repos/$GH_REPO/pulls" -f head="$RELEASE_BRANCH" -f base=main -f title='Fix writable project memory setup and prepare 1.8.4' -F body=@.release-1.8.4/pr.md --jq .html_url 2>&1); then
+            printf '::error::%s\n' "$outcome"
+            exit 1
+          fi
+          printf '%s\n' "$outcome"
