@@ -27,9 +27,13 @@ try:
     phase = 'merged-pull-request'
     pull = api('pulls/2')
     assert pull['merged'] is True and pull['head']['sha'] == E['source']
-    assert pull['base']['ref'] == 'main' and pull['merge_commit_sha'] == E['merge']
-    assert api('commits/' + E['merge'])['commit']['tree']['sha'] == api('commits/' + E['source'])['commit']['tree']['sha']
-    assert api('commits/main')['sha'] == E['merge']
+    assert pull['base']['ref'] == 'main'
+    if pull.get('merge_commit_sha') is not None:
+        assert pull['merge_commit_sha'] == E['merge']
+    merged = api('commits/main')
+    assert merged['sha'] == E['merge']
+    assert [p['sha'] for p in merged['parents']] == ['eee6a4d998f33d035bfcaffe865b9d16fe3eb93b', E['source']]
+    assert merged['commit']['tree']['sha'] == api('commits/' + E['source'])['commit']['tree']['sha']
     phase = 'checks-on-pr-and-main'
     for run, sha, event in [(E['prCheck'], E['source'], 'pull_request'), (E['mainCheck'], E['merge'], 'push')]:
         result = api(f'actions/runs/{run}')
