@@ -100,7 +100,7 @@ jobs:
       github.repository == 'warbr1ng3r/tibicen' &&
       github.actor == 'warbr1ng3r' &&
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'release-1.8.4-ops: publish'
+      github.event.head_commit.message == 'release-1.8.4-ops: retry publish'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
