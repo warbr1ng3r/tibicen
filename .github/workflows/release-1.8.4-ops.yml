@@ -1,0 +1,60 @@
+name: One-off Tibicen 1.8.4 checks
+
+on:
+  push:
+    branches: [codex/release-1.8.4-ops-20261128]
+
+permissions: {}
+
+jobs:
+  checks:
+    if: >-
+      github.repository == 'warbr1ng3r/tibicen' &&
+      github.actor == 'warbr1ng3r' &&
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'release-1.8.4-ops: dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: warbr1ng3r/tibicen
+      RELEASE_HEAD: 0413848c7c189df881ca1c3c223b5f40b25e11df
+      RELEASE_BRANCH: codex/memory-policy-1.8.4
+    steps:
+      - name: Check the exact branch and start release checks
+        run: |
+          set -euo pipefail
+          actual=$(gh api "repos/$GH_REPO/commits/$RELEASE_BRANCH" --jq .sha)
+          test "$actual" = "$RELEASE_HEAD"
+          gh workflow run ci.yml --ref "$RELEASE_BRANCH"
+          gh workflow run platforms.yml --ref "$RELEASE_BRANCH"
+      - name: Open the authorized release pull request
+        run: |
+          set -euo pipefail
+          existing=$(gh pr list --base main --head "$RELEASE_BRANCH" --state open --json url --jq '.[0].url // ""')
+          if [ -n "$existing" ]; then
+            printf '%s\n' "$existing"
+            exit 0
+          fi
+          cat > /tmp/tibicen-1.8.4-pull.md <<'MD'
+          ## Summary
+
+          - Keep working project memory on its current supported path.
+          - Prefer root `MEMORY.md` for new Codex memory when it works for the selected hosts.
+          - If writes to an existing store are blocked, explain the restriction and recommend a separately reviewed move.
+
+          ## Evidence
+
+          - Codex workspace-write denied opening the legacy path for writing on macOS.
+          - A fresh session added a decision to the root file and preserved the old bytes.
+          - Local offline checks and the standalone platform matrix run for this source.
+
+          ## Merge Danger
+
+          **Door:** Two-way. **Blast radius:** Memory setup guidance.
+          MD
+          gh pr create --base main --head "$RELEASE_BRANCH" --title 'Fix writable project memory setup and prepare 1.8.4' --body-file /tmp/tibicen-1.8.4-pull.md
